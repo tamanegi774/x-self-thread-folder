@@ -6,3 +6,5 @@ chrome.storage.sync.get(defaults, (v) => {
     box.addEventListener('change', () => chrome.storage.sync.set({ [k]: box.checked }));
   }
 });
+
+document.getElementById('version').textContent = 'version ' + chrome.runtime.getManifest().version;

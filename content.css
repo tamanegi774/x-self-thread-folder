@@ -1,5 +1,6 @@
-.xstf-folded { display: none !important; }
-.xstf-folded.xstf-open { display: block !important; opacity: 0.85; }
+article.xstf-folded { display: block !important; }
+article.xstf-folded:not(.xstf-open) > *:not(.xstf-bar) { display: none !important; }
+article.xstf-folded.xstf-open > *:not(.xstf-bar) { opacity: 0.85; }
 .xstf-bar {
   display: block; width: 100%; text-align: left; cursor: pointer;
   padding: 8px 16px; font-size: 13px; color: rgb(113, 118, 123);

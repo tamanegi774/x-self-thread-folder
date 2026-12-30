@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "X 本人の続きポストを折りたたむ",
-  "version": "0.2.4",
+  "version": "0.3.4",
   "description": "Xで本人が自分のポストにぶら下げた続き（バズったら宣伝など）を折りたたみます。他の人への返信はそのまま表示します。",
   "permissions": [
     "storage"
