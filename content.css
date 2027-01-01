@@ -1,6 +1,23 @@
-article.xstf-folded { display: block !important; }
-article.xstf-folded:not(.xstf-open) > *:not(.xstf-bar) { display: none !important; }
-article.xstf-folded.xstf-open > *:not(.xstf-bar) { opacity: 0.85; }
+.xstf-folded { display: block !important; }
+.xstf-el-hidden {
+  /* display:none broke multi-image carousels on reopen (height
+     collapsed, images overflowed following posts, 2027-01-01).
+     Collapse the frame instead, keeping internal layout alive. */
+  height: 0 !important; min-height: 0 !important;
+  overflow: hidden !important; visibility: hidden !important;
+  margin-top: 0 !important; margin-bottom: 0 !important;
+  padding-top: 0 !important; padding-bottom: 0 !important;
+  border: none !important;
+}
+/* Quote-card media opened: take the full row width instead of the
+   small side thumbnail (2027-01-01). */
+.xstf-in-quote.xstf-el-open {
+  flex: 0 0 100% !important; width: 100% !important; max-width: 100% !important;
+}
+*:has(> .xstf-in-quote.xstf-el-open) { flex-wrap: wrap !important; }
+.xstf-in-quote.xstf-el-open img { width: 100% !important; height: auto !important; }
+.xstf-folded:not(.xstf-open) > *:not(.xstf-bar) { display: none !important; }
+.xstf-folded.xstf-open > *:not(.xstf-bar) { opacity: 0.85; }
 .xstf-bar {
   display: block; width: 100%; text-align: left; cursor: pointer;
   padding: 8px 16px; font-size: 13px; color: rgb(113, 118, 123);
@@ -8,3 +25,21 @@ article.xstf-folded.xstf-open > *:not(.xstf-bar) { opacity: 0.85; }
   font-family: inherit;
 }
 .xstf-bar:hover { background: rgba(113,118,123,.08); }
+/* Element bars sit inside flex/grid media containers; without this
+   the bar shares the row and squeezes the opened image small
+   (quote-post image, reported 2027-01-01). Force its own row. */
+.xstf-el-bar {
+  /* flex-basis 100% in a column parent made the bar as tall as the
+     whole post (diagnostic 2027-01-01: button h=343). */
+  flex: 0 0 auto !important; grid-column: 1 / -1; box-sizing: border-box;
+  width: 100% !important; height: auto !important;
+  text-align: left !important; align-self: stretch;
+}
+*:has(> .xstf-el-bar) { flex-wrap: wrap !important; }
+.xstf-diag {
+  position: fixed; right: 12px; bottom: 12px; z-index: 9999;
+  background: rgba(0,0,0,.75); color: #fff; font-size: 12px;
+  padding: 6px 10px; border-radius: 8px; pointer-events: none;
+  font-family: sans-serif;
+}
+.xstf-body-clamped { overflow: hidden !important; }

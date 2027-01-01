@@ -1,7 +1,36 @@
 <!doctype html><meta charset="utf-8">
-<style>body{font-family:sans-serif;width:260px;padding:12px}label{display:flex;gap:8px;align-items:center;margin:8px 0}</style>
-<label><input type="checkbox" id="foldSelf"> 吊り下げのリプライを折りたたむ</label>
-<label><input type="checkbox" id="foldOther"> 他の人へのリプライを折りたたむ</label>
-<p style="color:#666;font-size:12px">折りたたんだリプライは「本人のリプライを表示」から開けます。</p>
+<style>body{font-family:sans-serif;width:300px;padding:12px}label{display:flex;gap:8px;align-items:center;margin:8px 0}textarea{width:100%;height:90px;font-size:10px}button{margin:6px 0}details{margin:10px 0}summary{font-weight:bold;cursor:pointer;padding:4px 0}</style>
+<details>
+<summary>折りたたむ要素</summary>
+<label><input type="checkbox" id="foldSelf"> 本人の続き</label>
+<label><input type="checkbox" id="foldOther"> 本人の返信</label>
+<label><input type="checkbox" id="foldFromOther"> 他の人の返信</label>
+<label><input type="checkbox" id="foldPoll"> アンケート</label>
+<label><input type="checkbox" id="foldImage"> 画像</label>
+<label><input type="checkbox" id="foldVideo"> 動画</label>
+<label><input type="checkbox" id="foldLink"> リンク</label>
+<label><input type="checkbox" id="foldQuote"> 引用ポスト</label>
+<label><input type="checkbox" id="foldBody"> 長い本文（<input type="number" id="bodyLines" min="1" max="50" style="width:48px"> 行まで）</label>
+</details>
+<details>
+<summary>機能させる画面</summary>
+<label><input type="checkbox" id="surfaceHomeForYou"> ホーム（おすすめ）</label>
+<label><input type="checkbox" id="surfaceHomeFollowing"> ホーム（フォロー中）</label>
+<label><input type="checkbox" id="surfaceHomeOtherTab"> ホーム（その他のタブ）</label>
+<label><input type="checkbox" id="surfaceProfile"> プロフィール</label>
+<label><input type="checkbox" id="surfaceDetail"> ポスト詳細</label>
+<label><input type="checkbox" id="surfaceSearch"> 検索結果</label>
+<label><input type="checkbox" id="surfaceNotifications"> 通知</label>
+<label><input type="checkbox" id="surfaceLists"> リスト</label>
+<label><input type="checkbox" id="surfaceBookmarks"> ブックマーク</label>
+<label><input type="checkbox" id="surfaceCommunities"> コミュニティ</label>
+<label><input type="checkbox" id="surfaceOther"> その他</label>
+</details>
+<details>
+<summary>診断</summary>
+<label><input type="checkbox" id="diag"> 診断表示（右下に件数を表示）</label>
+<textarea id="diagText" readonly placeholder="診断情報（本文は含みません）"></textarea>
+<button id="copyDiag" type="button">診断情報をコピー</button>
+</details>
 <p style="color:#999;font-size:11px" id="version"></p>
 <script src="popup.js"></script>
